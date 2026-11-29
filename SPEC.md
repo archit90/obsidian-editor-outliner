@@ -450,9 +450,9 @@ contracts; the e2e suite tests each side without the partner (simulating what it
   (settings changes and unloading reach every open one). Tested in a lanes card: the cases that run everywhere,
   the command cases, and LC1–LC6 (two cards and the palette, a drag that scrolls the lane, commands offered in a
   card, a card reopened, a move past the lane's bottom, settings and unloading). The suite uses Lanes' test
-  contract only: `settings.lanesOnly` / `settings.routeExceptions` with `settingsChanged("routing")` (saved first,
-  restored at the end; its normal-tab notes live in `_test/tab/`, an exception) and the view type `editor-lanes`
-  to tell a card.
+  contract only: `settings.routeExceptions` with `settingsChanged("routing")` (saved first, restored at the end;
+  its normal-tab notes live in `_test/tab/`, an exception), its "New lanes tab" command (a note opened from a lanes
+  tab goes into a lane) and the view type `editor-lanes` to tell a card.
 - **Backlinks Full View:** its panes sit inside a note's editor (below the text) but outside its content, so they
   get no handles or keys; nothing to coordinate.
 - **Autocomplete popups** of any plugin (Obsidian's EditorSuggest: links, tags, Tasks, Templater…): while one is

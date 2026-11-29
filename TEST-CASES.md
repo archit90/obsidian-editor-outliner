@@ -47,7 +47,7 @@ How the cases run:
 - **Fixtures:** each runner makes its own notes (`_test/e2e*.md`, `_test/tab/…`, `_test/e2e.canvas`) and restores
   every setting it changes; `e2e/make-vault.mjs` sets the editor settings the cases are written for (tabs of size
   4, no readable line length) and turns Canvas and Page preview on. With Editor Multiple Lanes enabled, the runners
-  turn its `lanesOnly` on and add `_test/tab/` to its routing exceptions, and put both back at the end.
+  add `_test/tab/` to its routing exceptions (put back at the end), and open lanes-card notes from a lanes tab.
 - **Extra checks** (X1–X12) that aren't keys: `e2e/extra.mjs` (results `e2e/extra-results.md`).
 - **Visual checks** (V1–V4): screenshots of the sandbox read by eye (`e2e/sandbox.sh shot 4 <absolute path>`).
 

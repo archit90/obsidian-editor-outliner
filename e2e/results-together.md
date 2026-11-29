@@ -1,8 +1,8 @@
 # Editor Outliner e2e results
 
-Run 2026-11-09T10:25:36.574Z: 263 checks, 262 pass, 1 flaky (passed on a retry), 0 fail, 0 error, 0 skipped (a skipped check needs a plugin that isn't enabled).
+Run 2026-11-29T14:41:09.237Z: 263 checks, 262 pass, 1 flaky (passed on a retry), 0 fail, 0 error, 0 skipped (a skipped check needs a plugin that isn't enabled).
 
-Obsidian 1.15.0; community plugins: editor-multiple-lanes@0.1.3, editor-outliner@0.1.1; core plugins: backlink, bases, bookmarks, canvas, command-palette, daily-notes, editor-status, file-explorer, file-recovery, global-search, graph, note-composer, outgoing-link, outline, page-preview, properties, switcher, sync, tag-pane, templates, word-count. Vault: a sandbox (`.sandbox-together/sb4`).
+Obsidian 1.15.0; community plugins: editor-multiple-lanes@0.1.4, editor-outliner@0.1.2; core plugins: backlink, bases, bookmarks, canvas, command-palette, daily-notes, editor-status, file-explorer, file-recovery, global-search, graph, note-composer, outgoing-link, outline, page-preview, properties, switcher, sync, tag-pane, templates, word-count. Vault: a sandbox (`.sandbox-together/sb4`).
 
 | Group | Pass | Fail | Error | Skipped |
 |---|---|---|---|---|

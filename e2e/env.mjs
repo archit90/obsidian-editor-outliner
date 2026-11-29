@@ -56,9 +56,9 @@ export const envLine = env =>
     : "";
 
 /**
- * Editor Multiple Lanes, when it's enabled: lanesOnly on (a note opened goes into a lanes card) and the suite's
- * normal-tab folder _test/tab/ as a routing exception, through its test contract (settings.lanesOnly /
- * routeExceptions and settingsChanged("routing")). Returns what to restore; null without Lanes.
+ * Editor Multiple Lanes, when it's enabled: the suite's normal-tab folder _test/tab/ as a routing exception (a note
+ * opened from a lanes tab goes into a lane; these stay in normal tabs), through its test contract
+ * (settings.routeExceptions and settingsChanged("routing")). Returns what to restore; null without Lanes.
  * @param {Evaluator} c
  * @returns {Promise<CdpJson>}
  */
@@ -68,8 +68,7 @@ export async function lanesForSuite(c) {
     if (!lp) return null;
     if (typeof lp.settings?.routeExceptions !== "string" || typeof lp.settingsChanged !== "function")
       throw new Error("Editor Multiple Lanes has no settings.routeExceptions / settingsChanged: its test contract changed");
-    const old = { lanesOnly: lp.settings.lanesOnly, routeExceptions: lp.settings.routeExceptions };
-    lp.settings.lanesOnly = true;
+    const old = { routeExceptions: lp.settings.routeExceptions };
     if (!old.routeExceptions.split("\\n").some(l => l.trim() === "_test/tab/"))
       lp.settings.routeExceptions = (old.routeExceptions ? old.routeExceptions + "\\n" : "") + "_test/tab/";
     await lp.settingsChanged("routing");

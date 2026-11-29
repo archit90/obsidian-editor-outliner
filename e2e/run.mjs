@@ -17,8 +17,8 @@
 //   editor-multiple-lanes, Canvas core:canvas, the popover core:page-preview) is skipped without it;
 //   E2E_REQUIRE=<id>,<id> makes such a skip a failure (for together-runs).
 //   The runner writes _test/e2e*.md, _test/tab/e2e-tab.md and _test/e2e.canvas, changes the outliner's settings and
-//   some Obsidian settings for a case (restored after it) and, with Editor Multiple Lanes, its lanesOnly and
-//   routeExceptions settings (restored at the end).
+//   some Obsidian settings for a case (restored after it) and, with Editor Multiple Lanes, its routeExceptions
+//   setting (restored at the end).
 //
 // Not a vitest file: vitest.config.mts only includes src/**/*.test.ts and test/**/*.test.ts.
 // @ts-check (JSDoc types; the page's state comes back as the DevTools protocol's JSON, cdp.mjs's CdpJson)
@@ -288,10 +288,18 @@ const PAGE = String.raw`
     },
     // an Editor Multiple Lanes card: a Markdown view inside a lanes tab (Lanes' view type, editor-lanes)
     inLane: v => !!v.containerEl.closest('.workspace-leaf-content[data-type="editor-lanes"]'),
-    // opens a note in a lanes card (Lanes routes it there: the harness turns its lanesOnly on) and returns its view
+    // opens a note in a lanes card and returns its view: Lanes routes a note opened from a lanes tab into a lane
+    // (with none open, its "New lanes tab" command makes one)
     async laneCard(p, text) {
       const f = await S.note(p, text);
-      const lanes = app.workspace.getLeavesOfType("editor-lanes")[0];
+      let lanes = app.workspace.getLeavesOfType("editor-lanes")[0];
+      if (!lanes) {
+        app.commands.executeCommandById("editor-multiple-lanes:new-lane");
+        for (let i = 0; i < 20 && !lanes; i++) {
+          await sleep(100);
+          lanes = app.workspace.getLeavesOfType("editor-lanes")[0];
+        }
+      }
       if (lanes) app.workspace.setActiveLeaf(lanes, { focus: true });
       await app.workspace.getLeaf(false).openFile(f);
       for (let i = 0; i < 20; i++) {
